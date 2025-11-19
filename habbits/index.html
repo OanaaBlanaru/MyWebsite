@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f680.svg"
+    />
+    <title>Oani Habit Tracker 💙</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --habit-bg: #f4f5ff;
+        --habit-card: #ffffff;
+        --habit-accent: #6366f1;
+        --habit-accent-soft: #e0e7ff;
+        --habit-accent-soft2: #dbeafe;
+        --habit-text: #0f172a;
+        --habit-muted: #6b7280;
+        --habit-border: #e5e7eb;
+        --habit-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      }
+
+      /* you can remove this body block if your main site already sets fonts/background */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(
+          circle at top left,
+          #e0f2fe 0,
+          #f4f5ff 45%,
+          #f9fafb 100%
+        );
+      }
+
+      .habit-app {
+        max-width: 960px;
+        margin: 24px auto 40px;
+        padding: 0 16px 24px;
+        box-sizing: border-box;
+      }
+
+      .habit-layout {
+        display: grid;
+        gap: 18px;
+      }
+
+      @media (min-width: 720px) {
+        .habit-layout {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+          align-items: flex-start;
+        }
+      }
+
+      .habit-card {
+        background: var(--habit-card);
+        border-radius: 22px;
+        padding: 18px 20px 20px;
+        box-shadow: var(--habit-shadow);
+        border: 1px solid rgba(148, 163, 184, 0.08);
+      }
+
+      .habit-card--summary {
+        box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+      }
+
+      .habit-header-title {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+
+      .habit-header-title h1 {
+        font-size: 1.5rem;
+        margin: 0;
+        color: var(--habit-text);
+        letter-spacing: 0.02em;
+      }
+
+      .habit-header-title h1 span {
+        font-size: 1.6rem;
+      }
+
+      .habit-subtitle {
+        font-size: 0.9rem;
+        color: var(--habit-muted);
+        max-width: 420px;
+      }
+
+      .habit-date-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.92rem;
+        color: #1f2933;
+        margin: 6px 0 4px;
+      }
+
+      .habit-date-main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .habit-date-label {
+        font-weight: 500;
+      }
+
+      .habit-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        background: var(--habit-accent-soft);
+        color: #1d4ed8;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+
+      .habit-nav-btn {
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 4px 10px;
+        border-radius: 999px;
+        color: #4b5563;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+        transition: background 0.15s ease, transform 0.08s ease;
+      }
+
+      .habit-nav-btn:hover {
+        background: #e5e7eb;
+      }
+
+      .habit-nav-btn:active {
+        transform: translateY(1px);
+        background: #d4d4d8;
+      }
+
+      .habit-list {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+      }
+
+      .habit-item {
+        display: flex;
+        align-items: center;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--habit-border);
+      }
+
+      .habit-item:last-child {
+        border-bottom: none;
+      }
+
+      .habit-item label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        cursor: pointer;
+        font-size: 0.97rem;
+        color: var(--habit-text);
+      }
+
+      .habit-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--habit-accent);
+        cursor: pointer;
+      }
+
+      .habit-note {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        margin-top: 6px;
+      }
+
+      .habit-summary-title {
+        font-size: 0.98rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--habit-text);
+      }
+
+      .habit-summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        padding: 4px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        color: #4b5563;
+      }
+
+      .habit-summary-row:last-of-type {
+        border-bottom: none;
+      }
+
+      .habit-summary-date {
+        color: #64748b;
+      }
+
+      .habit-summary-count {
+        font-weight: 600;
+        color: #111827;
+      }
+
+      .habit-summary-bar {
+        height: 6px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        overflow: hidden;
+        margin-top: 3px;
+      }
+
+      .habit-summary-bar-inner {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8, #6366f1, #ec4899);
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .habit-footer {
+        text-align: center;
+        font-size: 0.76rem;
+        color: #9ca3af;
+        margin-top: 6px;
+      }
+
+      @media (max-width: 480px) {
+        .habit-card {
+          border-radius: 18px;
+          padding: 14px 14px 16px;
+        }
+
+        .habit-header-title h1 {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="habit-app">
+      <div class="habit-layout">
+        <!-- LEFT: main tracker -->
+        <div class="habit-card">
+          <div class="habit-header-title">
+            <h1>Oani Habit Tracker <span>💙</span></h1>
+            <div class="habit-subtitle">
+              Every small step counts. Track your daily habits and celebrate
+              progress!
+            </div>
+          </div>
+
+          <div class="habit-date-row">
+            <button
+              id="prevDayBtn"
+              class="habit-nav-btn"
+              aria-label="Previous day"
+            >
+              ‹
+            </button>
+            <div class="habit-date-main">
+              <div id="dateLabel" class="habit-date-label"></div>
+              <div class="habit-pill" id="todayPill"></div>
+            </div>
+            <button id="nextDayBtn" class="habit-nav-btn" aria-label="Next day">
+              ›
+            </button>
+          </div>
+
+          <ul class="habit-list" id="habitsList"></ul>
+          <div class="habit-note">
+            Check only what you actually do. Even one check is already progress.
+          </div>
+        </div>
+
+        <!-- RIGHT: last 7 days -->
+        <div class="habit-card habit-card--summary">
+          <div class="habit-summary-title">Last 7 days</div>
+          <div id="summaryList"></div>
+        </div>
+      </div>
+
+      <div class="habit-footer">
+        Local only · your data stays on this device ✨
+      </div>
+    </div>
+
+    <script>
+      // ---------- HABIT CONFIG ----------
+      const DEFAULT_HABITS = [
+        { id: "api10", name: "10 min API course" },
+        { id: "js10", name: "10 min JS course" },
+        { id: "shower", name: "Shower & self-care" },
+        { id: "journal", name: "5 min journaling" },
+        { id: "etsy", name: "Etsy – 1 small step" },
+      ];
+
+      const STORAGE_KEY = "oani_habits_v1";
+
+      let state = {
+        habits: [...DEFAULT_HABITS],
+        logs: {}, // { "2025-11-19": { api10: true, js10: false, ... } }
+      };
+
+      let currentDate = new Date();
+
+      // ---------- DATE HELPERS ----------
+      function formatDateKey(dateObj) {
+        return dateObj.toISOString().slice(0, 10); // "YYYY-MM-DD"
+      }
+
+      function formatHumanDate(dateObj) {
+        return dateObj.toLocaleDateString("en-GB", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+        });
+      }
+
+      function isToday(dateObj) {
+        const today = new Date();
+        return formatDateKey(dateObj) === formatDateKey(today);
+      }
+
+      // ---------- LOCALSTORAGE ----------
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed.habits && parsed.logs) {
+            state.habits = parsed.habits;
+            state.logs = parsed.logs;
+          }
+        } catch (e) {
+          console.error("Failed to parse stored state", e);
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      // ---------- RENDER ----------
+      function renderDateHeader() {
+        const dateLabel = document.getElementById("dateLabel");
+        const todayPill = document.getElementById("todayPill");
+
+        dateLabel.textContent = formatHumanDate(currentDate);
+
+        if (isToday(currentDate)) {
+          todayPill.textContent = "Today";
+          todayPill.style.display = "inline-flex";
+        } else {
+          todayPill.textContent = "";
+          todayPill.style.display = "none";
+        }
+      }
+
+      function renderHabits() {
+        const listEl = document.getElementById("habitsList");
+        listEl.innerHTML = "";
+
+        const dayKey = formatDateKey(currentDate);
+        const dayLog = state.logs[dayKey] || {};
+
+        state.habits.forEach((habit) => {
+          const li = document.createElement("li");
+          li.className = "habit-item";
+
+          const label = document.createElement("label");
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = !!dayLog[habit.id];
+
+          checkbox.addEventListener("change", () => {
+            updateHabitForDay(dayKey, habit.id, checkbox.checked);
+          });
+
+          const span = document.createElement("span");
+          span.textContent = habit.name;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          li.appendChild(label);
+          listEl.appendChild(li);
+        });
+      }
+
+      function renderSummary() {
+        const summaryEl = document.getElementById("summaryList");
+        summaryEl.innerHTML = "";
+
+        const today = new Date();
+        const totalHabits = state.habits.length || 1;
+
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          const key = formatDateKey(d);
+          const log = state.logs[key] || {};
+          const completed = Object.values(log).filter(Boolean).length;
+          const pct = Math.round((completed / totalHabits) * 100);
+
+          const row = document.createElement("div");
+          row.className = "habit-summary-row";
+
+          const left = document.createElement("div");
+          left.className = "habit-summary-date";
+          left.textContent = formatHumanDate(d);
+
+          const right = document.createElement("div");
+          right.className = "habit-summary-count";
+          right.textContent = `${completed}/${totalHabits}`;
+
+          row.appendChild(left);
+          row.appendChild(right);
+
+          const bar = document.createElement("div");
+          bar.className = "habit-summary-bar";
+
+          const inner = document.createElement("div");
+          inner.className = "habit-summary-bar-inner";
+          inner.style.width = pct + "%";
+
+          bar.appendChild(inner);
+
+          summaryEl.appendChild(row);
+          summaryEl.appendChild(bar);
+        }
+      }
+
+      function renderAll() {
+        renderDateHeader();
+        renderHabits();
+        renderSummary();
+      }
+
+      // ---------- UPDATE ----------
+      function updateHabitForDay(dayKey, habitId, checked) {
+        if (!state.logs[dayKey]) {
+          state.logs[dayKey] = {};
+        }
+        state.logs[dayKey][habitId] = checked;
+        saveState();
+        renderSummary();
+      }
+
+      // ---------- NAVIGATION ----------
+      document.getElementById("prevDayBtn").addEventListener("click", () => {
+        currentDate.setDate(currentDate.getDate() - 1);
+        renderAll();
+      });
+
+      document.getElementById("nextDayBtn").addEventListener("click", () => {
+        currentDate.setDate(currentDate.getDate() + 1);
+        renderAll();
+      });
+
+      // ---------- INIT ----------
+      loadState();
+      renderAll();
+    </script>
+  </body>
+</html>
