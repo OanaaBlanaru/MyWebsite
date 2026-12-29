@@ -1,9 +1,9 @@
 
 <?php
 $servername = "localhost";
-$username = "d6ls9i2roxlr";
-$password = "dKX2@%oO030q";
-$dbname = "i9371826_leth1";
+$username = getenv('DB_USER');
+$password = getenv('DB_PASSWORD');
+$dbname = getenv('DB_NAME');
 $table = "visitors";
 
 // Create connection

@@ -316,7 +316,11 @@
 
       // ---------- DATE HELPERS ----------
       function formatDateKey(dateObj) {
-        return dateObj.toISOString().slice(0, 10); // "YYYY-MM-DD"
+        // local date, not UTC, so checks after midnight land on the right day
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`; // "YYYY-MM-DD"
       }
 
       function formatHumanDate(dateObj) {

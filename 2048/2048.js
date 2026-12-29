@@ -87,7 +87,7 @@ function updateTile(tile, num) {
     if (num <= 4096) {
       tile.classList.add("x" + num.toString());
     } else {
-      tile.classList.add(x8192);
+      tile.classList.add("x8192");
     }
   }
 }

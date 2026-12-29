@@ -28,9 +28,9 @@ for (let i = 0; i < btnCloseModal.length; i++) {
   btnCloseModal[i].addEventListener("click", closeModal);
 }
 
-overlay.addEventListener("click", closeModal);
+overlay?.addEventListener("click", closeModal);
 document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && !overlay.classList.contains("hidden")) {
+  if (event.key === "Escape" && overlay && !overlay.classList.contains("hidden")) {
     closeModal();
   }
 });
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function cuteReply(msg) {
     msg = msg.toLowerCase();
-    if (msg.includes("hello") || msg.includes("hi")) return "Hello! 😊";
+    if (/\b(hello|hi)\b/.test(msg)) return "Hello! 😊";
     if (msg.includes("name")) return "I'm your cute AI assistant! 🤖";
     if (msg.includes("help")) return "How can I help you today?";
     if (msg.includes("bye")) return "Bye bye! 👋";
